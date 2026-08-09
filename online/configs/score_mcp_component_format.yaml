@@ -1,0 +1,13 @@
+model_name: score_mcp_component_format
+scorer: MCPComponentFormatScorer
+name: mcp_component_format
+type: format
+enabled: true
+data_source_filter:
+  - mcp_eval
+params:
+  # 仅供底层兼容回归测试；在线正式运行请使用 score_online_mcp_format.yaml。
+  strict_line: false
+  strict_placement: false
+  strict_unique: false
+  require_mount: true

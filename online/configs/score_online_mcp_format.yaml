@@ -1,0 +1,8 @@
+model_name: score_online_mcp_format
+scorer: OnlineMCPFormatScorer
+name: online_mcp_format
+type: format
+enabled: true
+data_source_filter:
+  - mcp_eval_online
+params: {}

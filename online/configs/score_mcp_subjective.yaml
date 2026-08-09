@@ -1,0 +1,29 @@
+model_name: score_mcp_subjective
+scorer: MCPSubjectiveScorer
+name: mcp_subjective
+type: main
+enabled: true
+data_source_filter:
+  - mcp_eval
+params:
+  # 仅供底层兼容回归测试；在线正式运行请使用 score_online_mcp_subjective.yaml。
+  prompt_template: subjective.md
+  mcp_judge_url: ""
+  mcp_judge_key: ""
+  mcp_judge_model: judge-model
+  deadline_s: 180
+  temperature: 0.01
+  top_p: 0.95
+  max_tokens: 2048
+  timeout: 120
+  max_retries: 2
+  retry_delay: 3.0
+  enable_thinking: false
+  fluency_threshold: 60
+  relevance_threshold: 55
+  component_brand_guard: true
+  component_title_guard: false
+  item_checks_are_blocking: false
+  repeat_overlap_threshold: 0.7
+  repeat_adjacent_ratio_threshold: 0.45
+  repeat_is_blocking: true

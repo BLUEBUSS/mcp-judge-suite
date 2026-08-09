@@ -1,0 +1,32 @@
+model_name: score_mcp_subjective
+scorer: MCPSubjectiveScorer
+name: mcp_subjective
+type: main
+enabled: true
+data_source_filter:
+  - mcp_eval
+params:
+  prompt_template: subjective.md
+  mcp_judge_url: ""
+  mcp_judge_key: ""
+  mcp_judge_model: judge-model
+  deadline_s: 180
+  temperature: 0.01
+  top_p: 0.95
+  max_tokens: 2048
+  timeout: 120
+  max_retries: 2
+  retry_delay: 3.0
+  enable_thinking: false
+  fluency_threshold: 60
+  relevance_threshold: 55
+  # Guide 明确限定品牌时，逐件检查商品品牌字段，防止弱模型漏看尾项。
+  component_brand_guard: true
+  # 标题词面不能稳定识别同义/并列商品，仅保留可选诊断，生产不阻断。
+  component_title_guard: false
+  # 弱模型的逐件 match 可能与总分矛盾，保留诊断但不额外一票否决。
+  item_checks_are_blocking: false
+  repeat_overlap_threshold: 0.7
+  # 最新人工金标把“紧邻上一句、仅少量换字的 guide”判为复读。
+  repeat_adjacent_ratio_threshold: 0.45
+  repeat_is_blocking: true

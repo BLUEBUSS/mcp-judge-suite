@@ -1,0 +1,13 @@
+model_name: score_mcp_component_format
+scorer: MCPComponentFormatScorer
+name: mcp_component_format
+type: format
+enabled: true
+data_source_filter:
+  - mcp_eval
+params:
+  # 新人工金标要求候选 MCP 存在时必须挂载；纯排版仍不作为一票否决项。
+  strict_line: false
+  strict_placement: false
+  strict_unique: false
+  require_mount: true

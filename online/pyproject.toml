@@ -1,0 +1,27 @@
+[project]
+name = "mcp-judge-online"
+version = "1.0.1"
+description = "Online MCP card mounting and guide-quality judge"
+requires-python = ">=3.10"
+readme = "README.md"
+
+dependencies = [
+    "pandas>=2.0",
+    "pyarrow>=14.0",
+    "openpyxl>=3.1",
+    "pydantic>=2.0",
+    "PyYAML>=6.0",
+    "requests>=2.28",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["reward*", "runner*", "converter*"]
